@@ -1,0 +1,18 @@
+{
+  "model": "MobileGaze MobileOne S0",
+  "family": "L2CS-Net",
+  "pretraining_dataset": "Gaze360",
+  "model_source": "https://github.com/yakhyo/gaze-estimation/releases/download/weights/mobileone_s0_gaze.onnx",
+  "source_repository": "https://github.com/yakhyo/gaze-estimation",
+  "runtime": "ONNX Runtime Web 1.22.0 WASM, one thread",
+  "input": "RGB NCHW 448x448, ImageNet normalization",
+  "output": "90 yaw + 90 pitch logits, expectation*4-180 degrees; personal ridge maps to viewport",
+  "privacy": "Camera frames stay in browser",
+  "evaluation": "Compare held-out targets with WebGazer. No user-level improvement claimed without measurements.",
+  "sha256": {
+    "vendor/gaze/mobileone_s0_gaze.onnx": "8b4fdc4e3da44733c9a82e7776b411e4a39f94e8e285aee0fc85a548a55f7d9f",
+    "vendor/ort/ort-wasm-simd-threaded.wasm": "71aef04959c5c1b6de461b6538e2058e306610034a85aad2742d0c7fd4533fe4",
+    "vendor/ort/ort.wasm.min.js": "65e09376df69107e881b5c34d2d37aed333a366b6d941073ec518168e269b87d",
+    "vendor/ort/ort-wasm-simd-threaded.mjs": "30dd851d9c00622940500f71ddd2ff8820c5cb65270816080175b958705385a8"
+  }
+}

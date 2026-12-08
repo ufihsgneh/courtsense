@@ -1,0 +1,16 @@
+{
+  "modes": {
+    "instant_full": {
+      "auto_expand_detail": true,
+      "defer_detail_until_gap": false
+    },
+    "timing_aware": {
+      "auto_expand_detail": false,
+      "defer_detail_until_gap": true
+    }
+  },
+  "phases": ["live_play", "dead_ball", "free_throw", "unknown"],
+  "conservative_phase": "live_play",
+  "later_list_enabled": true,
+  "auto_reminder_can_be_disabled": true
+}

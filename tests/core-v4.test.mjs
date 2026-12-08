@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {test} from 'node:test';
+import {matchPerson,SelectionMachine,nearestFrame} from '../frontend/src/selection.ts';
+import {PersonalRidge} from '../frontend/src/deepGaze.ts';
+import {snapshot,linkedEvent} from '../frontend/src/context.ts';
+import {linkedRule} from '../frontend/src/ruleLink.ts';
+const person=(id,x1,y1,x2,y2)=>({person_id:id,bbox:[x1,y1,x2,y2],contour:[[x1,y1],[x2,y1],[x2,y2],[x1,y2]],confidence:.95,quality:.9,track_age:20,shot:1});
+const a=person('s1-p1',.2,.2,.4,.8),b=person('s1-p2',.6,.2,.8,.8);
+const data={frames:[{time:0,shot:1,persons:[a,b]},{time:1,shot:2,persons:[]}],width:1000,height:600,sample_fps:30};
+const point=(x,y,error=15)=>({videoX:x,videoY:y,errorPx:error,displayWidth:1000,displayHeight:600});
+test('mask probability selects a person and rejects empty court even with large uncertainty',()=>{assert.equal(matchPerson(data,0,point(.3,.5)).person.person_id,a.person_id);assert.equal(matchPerson(data,0,point(.5,.5,100)).person,null);assert.equal(matchPerson(data,0,point(.9,.9)).reason,'empty');});
+test('overlapping people do not produce an arbitrary winner',()=>{const overlap={...data,frames:[{time:0,shot:1,persons:[a,{...a,person_id:'s1-p3'}]}]};assert.equal(matchPerson(overlap,0,point(.3,.5)).reason,'ambiguous');});
+test('dwell, switch hysteresis, empty-space release and stale sample recovery',()=>{const state=new SelectionMachine();const ma=matchPerson(data,0,point(.3,.5)),mb=matchPerson(data,0,point(.7,.5)),empty=matchPerson(data,0,point(.5,.9));assert.equal(state.update(ma,100),null);assert.equal(state.update(ma,430),a.person_id);assert.equal(state.update(mb,500),a.person_id);assert.equal(state.update(mb,650),a.person_id);assert.equal(state.update(mb,840),b.person_id);state.update(empty,900);assert.equal(state.update(empty,1140),null);state.update(ma,1200);assert.equal(state.update(ma,2300),null);});
+test('short ambiguity holds current target, prolonged ambiguity clears it',()=>{const state=new SelectionMachine(),m=matchPerson(data,0,point(.3,.5));state.update(m,100);state.update(m,450);const ambiguous={...m,reason:'ambiguous',person:null};assert.equal(state.update(ambiguous,500),a.person_id);assert.equal(state.update(ambiguous,1000),null);});
+test('seek does not reuse a stale frame and empty shots remain represented',()=>{assert.equal(nearestFrame(data,.7),null);assert.equal(nearestFrame(data,1).shot,2);});
+test('speech snapshot survives subsequent gaze changes and excludes future events',()=>{a.event_ids=['past','future'];const context=snapshot('video-01',4,a,'past','natural');a.role='Changed';assert.equal(context.person.role,undefined);const events=[{event_id:'past',start_time:2},{event_id:'future',start_time:6}];assert.equal(linkedEvent(events,context.person,4).event_id,'past');assert.equal(linkedEvent(events,null,4),null);});
+test('rule linking follows specific classifications but never treats an unknown arm as a foul',()=>{assert.equal(linkedRule({gesture_type:'blocking',rule_id:'unknown'}),'blocking');assert.equal(linkedRule({gesture_type:'foul_signal',rule_id:'unknown'}),'unknown');assert.equal(linkedRule({rule_id:'travel'}),'travel');});
+test('personal ridge fits training features and predicts independent held-out points',()=>{const model=new PersonalRidge();for(let i=0;i<60;i++){const x=(i%10)/10,y=Math.floor(i/10)/6;model.add([x,y,x*y,x*x,y*y],.15+.6*x,.1+.7*y);}assert.equal(model.fit(),true);const p=model.predict([.43,.38,.43*.38,.43**2,.38**2]);assert.ok(Math.abs(p.x-(.15+.6*.43))<.025);assert.ok(Math.abs(p.y-(.1+.7*.38))<.025);model.clear();assert.equal(model.predict([0,0,0,0,0]),null);});

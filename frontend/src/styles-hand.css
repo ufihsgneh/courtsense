@@ -1,0 +1,16 @@
+.gesture-model{position:relative;margin-bottom:8px}
+.gesture-animation{display:block;width:100%;height:156px;object-fit:contain;border-radius:5px;border:1px solid #ffffff18;background:#12222a}
+.gesture-model>span{position:absolute;right:7px;bottom:6px;font-size:8px;color:#7f939f}
+.hand-evidence{display:grid;gap:6px;margin-bottom:8px}
+.hand-image{display:block;width:100%;height:172px;object-fit:contain;background:#080d12;border-radius:5px;border:1px solid #ffffff18}
+.hand-status{font-size:9px;line-height:1.6;color:#7f939f}
+.gesture-animation{height:220px}
+.gesture-model>span{position:static;display:block;text-align:right;margin:3px 0;font-size:9px}
+.canonical-caption{font-size:11px!important;line-height:1.55;color:#b7cbd6;margin:7px 0!important}
+.focus-controls{position:absolute;bottom:90px;left:20px;display:flex;gap:10px;align-items:center;background:#101a22df;border:1px solid #75dcb65c;padding:5px 10px;border-radius:7px;z-index:8;font-size:11px;color:#b5f2df}
+.toolbar-right>.text-button{white-space:nowrap;padding:5px 8px;font-size:11px}
+.gaze-comparison{display:grid;gap:5px;font-size:10px;padding:9px;background:#ffffff06;border:1px solid #ffffff10;border-radius:6px;color:#adc4d1}.gaze-comparison strong{font-weight:500;color:#8bdec4}.gaze-panel select{max-width:140px;font-size:10px;background:#1b2730;color:#d4e5ee;border:1px solid #ffffff25;border-radius:4px;padding:5px}.focus-status{position:absolute;left:18px;bottom:83px;color:#b5cbd6;background:#10212abf;border:1px solid #ffffff15;border-radius:6px;padding:6px 10px;font-size:10px;pointer-events:none}.viewing-guidance{position:absolute;left:50%;transform:translateX(-50%);bottom:90px;font-size:11px;border-radius:18px;padding:7px 12px;background:#152b31d9;color:#b2dfd6;pointer-events:none}.canonical-signal svg{background:radial-gradient(ellipse at 53% 45%,#284552,#0d1b24)}.canonical-caption{background:#0b1a22;padding:8px;border-left:2px solid #e8c074;border-radius:3px}
+.signal-teaching-controls{display:flex;gap:5px;align-items:center;font-size:9px;color:#8faab9;margin-top:5px}.signal-teaching-controls>span{margin-right:auto}.signal-teaching-controls>button{font-size:10px;background:#ffffff09;border:1px solid #ffffff14;border-radius:4px;padding:4px 7px;color:#c7d9e2}.signal-teaching-controls>button:hover{background:#ffffff18}
+
+.assist-entry{top:16px;bottom:auto}
+.calibration-help{border-left:2px solid #d7aa6c;padding-left:8px}

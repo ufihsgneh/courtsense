@@ -1,0 +1,8 @@
+# Playback API + lazy CPU speech only. Python 3.11, x86_64 Linux.
+# No PyTorch, Transformers, Ultralytics, OpenCV, CUDA toolkit or Node at runtime.
+fastapi==0.163.1
+uvicorn==0.54.0
+pydantic==2.14.3
+python-multipart==0.0.34
+faster-whisper==1.2.1
+ctranslate2==4.9.0

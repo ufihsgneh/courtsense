@@ -1,0 +1,21 @@
+# Installed school-server environment; Torch CUDA 12.4 must be retained.
+fastapi==0.163.1
+uvicorn==0.54.0
+pydantic==2.14.3
+python-multipart==0.0.34
+torch==2.6.0
+torchvision==0.21.0
+transformers==5.23.0
+accelerate==1.16.0
+huggingface-hub==2.4.0
+faster-whisper==1.2.1
+ultralytics==8.4.215
+opencv-python-headless==5.0.0.93
+rapidocr-onnxruntime==1.4.4
+onnxruntime==1.32.0
+scipy==1.17.1
+scikit-learn==1.9.1
+numpy==2.4.6
+pillow==13.0.0
+pytest==9.2.0
+httpx==0.28.1
